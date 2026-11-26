@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оборот вагона</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="product">Вагонная аналитика</div>
+      <button id="reset" type="button">＋ Новый диалог</button>
+    </div>
+    <div class="quality">
+      <h2>Проверка на апреле 2021</h2>
+      <dl>
+        <div><dt>MAE модели</dt><dd>{{ '%.2f'|format(metrics.model_mae_days) }} сут.</dd></div>
+        <div><dt>MAE медианы</dt><dd>{{ '%.2f'|format(metrics.baseline_mae_days) }} сут.</dd></div>
+        <div><dt>Покрытие интервала</dt><dd>{{ '%.1f'|format(100 * metrics.april_interval_coverage) }}%</dd></div>
+      </dl>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <p class="eyebrow">ПРОГНОЗ ПО ПОГРУЗКЕ</p>
+      <h1>Оборот вагона</h1>
+      <p>Оценка времени до следующей погрузки для событий апреля 2021 года.</p>
+    </header>
+    <section id="conversation" aria-label="Диалог" role="log" aria-live="polite">
+      <div id="welcome">
+        <h2>Параметры погрузки</h2>
+        <p>Укажите станцию погрузки и назначения, род вагона, группу груза и дату. Изменить отдельный параметр можно следующим сообщением.</p>
+        <button id="sample" type="button" data-example='{{ example|tojson }}'>Подставить запрос для диалога</button>
+        <button id="demo" type="button">Запустить пример без LLM</button>
+      </div>
+    </section>
+    <form id="composer">
+      <label for="message">Сообщение логиста</label>
+      <div class="input-row">
+        <textarea id="message" maxlength="1600" rows="2" required placeholder="Например, сколько суток до следующей погрузки?"></textarea>
+        <button id="send" type="submit">Отправить</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

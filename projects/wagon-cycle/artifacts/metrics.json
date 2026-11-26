@@ -1,0 +1,14 @@
+{
+  "train_rows": 131118,
+  "calibration_rows": 11012,
+  "known_slices": 5335,
+  "open_events": 135812,
+  "april_rows": 75822,
+  "april_labeled": 14021,
+  "april_applicable": 12949,
+  "april_labeled_availability": 0.9235432565437558,
+  "model_mae_days": 13.24565891647706,
+  "baseline_mae_days": 16.515144026565757,
+  "interval_target": 0.9,
+  "april_interval_coverage": 0.8864777202872809
+}
